@@ -187,7 +187,8 @@
                     "textModalInfo": "Al suscribirse, usted autoriza a Inversiones D&C a tratar su dirección de correo electrónico con la finalidad de enviarle boletines, noticias, invitaciones a eventos, información sobre nuestras actividades y comunicaciones promocionales. Sus datos serán tratados conforme a la Ley N.° 29733, Ley de Protección de Datos Personales, y su reglamento, y almacenados en un banco de datos de titularidad de Inversiones D&C, con las medidas de seguridad necesarias para evitar su pérdida, alteración o acceso no autorizado. Su información no será vendida ni cedida a terceros. Los datos se conservarán mientras mantenga su suscripción. Puede darse de baja en cualquier momento mediante el enlace incluido en cada correo, y ejercer sus derechos de acceso, rectificación, cancelación y oposición (ARCO) escribiendo a clientes@aspemperu.org.pe o acudiendo a Calle Capitán Gutiérrez Rondón 196, Miraflores, Lima, Perú (15074).",
                     "description": "Recibe todas nuestras novedades.",
                     "placeholderEmail": "Tu email",
-                    "icon": "fa fa-solid fa-paper-plane"
+                    "icon": "fa fa-solid fa-paper-plane",
+                    "codeWebInCrm": "suscripcion-fundo-rodas"
                 },
                 "copyrightText": "© 2026 Inversiones DyC. Todos los derechos reservados.",
                 "brandText": "Diseñado por corporaciones para corporaciones",

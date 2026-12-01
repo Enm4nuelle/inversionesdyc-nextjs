@@ -33,3 +33,31 @@ export const callSupabaseFunction = async (functionName, body) => {
     }
     return data;
 };
+
+//Lógica para el envío de formularios al CRM de ASPEM
+const CRM_FORMULARIO_URL = "https://api.premiumevents.pe/api/web/formulario";
+
+export const enviarAlCrm = async (formulario, formData) => {
+    const datos = new FormData();
+    for (const [clave, valor] of formData.entries()) {
+        if (clave !== "access_key") datos.append(clave, valor);
+    }
+    datos.append("formulario", formulario);
+    try {
+        const response = await fetch(CRM_FORMULARIO_URL, { method: "POST", body: datos });
+        const data = await response.json();
+        if (!data.success) console.error("Error CRM:", data);
+        return Boolean(data.success);
+    } catch (error) {
+        console.error("Error enviando al CRM:", error);
+        return false;
+    }
+};
+
+// Doble registro (la primera semana): CRM y Web3Forms a la vez. Vale con que uno lo reciba.
+export const enviarDoble = async (formulario, formData) => {
+    const web3 = fetch("https://api.web3forms.com/submit", { method: "POST", body: formData })
+        .then((r) => r.json()).then((d) => Boolean(d.success)).catch(() => false);
+    const [crm, web3forms] = await Promise.all([enviarAlCrm(formulario, formData), web3]);
+    return crm || web3forms;
+};

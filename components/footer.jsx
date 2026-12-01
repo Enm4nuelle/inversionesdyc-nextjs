@@ -5,6 +5,7 @@ import { toast } from "react-toastify";
 import JsonData from "../data/data.json";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import { enviarAlCrm, enviarDoble } from "@/services/services";
 
 export const Footer = (props) => {
     const pathname = usePathname();
@@ -46,19 +47,11 @@ export const Footer = (props) => {
         //console.log(formData);
         //console.log([...formData]);
         try {
-            const response = await fetch(
-                "https://api.web3forms.com/submit",
-                {
-                    method: "POST",
-                    body: formData
-                }
-            );
-            const data = await response.json();
-            if (data.success) {
+            const enviado = await enviarDoble(props.data.sendLetter.codeWebInCrm, formData);
+            if (enviado) {
                 toast(props.data.messageSuccess);
                 setEmail("");
             } else {
-                console.error("Error Web3Forms:", data);
                 toast(props.data.messageError);
             }
         } catch (error) {
