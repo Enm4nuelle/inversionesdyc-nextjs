@@ -7,6 +7,7 @@ import FormField from "./formField";
 import JsonData from "../data/data.json";
 import ScrollAnimation from "./scrollAnimation";
 import { callSupabaseFunction } from "@/services/services";
+import { enviarAlCrm, enviarDoble } from "@/services/services";
 
 // Tipos de "campo" que solo dibujan algo y no guardan valor (ej. títulos de sección)
 const NON_INPUT_TYPES = ["sectionTitle"];
@@ -156,6 +157,21 @@ export const FormCotization = (props) => {
             }
         });
 
+        // Formulario que va al CRM: CRM + Web3Forms la primera semana (luego, solo enviarAlCrm)
+        //const codigoCrm = props.data.data?.codeWebInCrm;
+        const codigoCrm = props.data?.codeWebInCrm;
+        if (codigoCrm) {
+            const enviado = await enviarDoble(codigoCrm, formData);
+            if (enviado) {
+                toast(props.data.messageSuccess);
+                resetForm();
+            } else {
+                toast(props.data.messageErrorSend);
+            }
+            return;
+        }
+
+        // Formularios que no van al CRM: solo Web3Forms, como antes
         try {
             const response = await fetch(
                 "https://api.web3forms.com/submit",

@@ -188,7 +188,7 @@
                     "description": "Recibe todas nuestras novedades.",
                     "placeholderEmail": "Tu email",
                     "icon": "fa fa-solid fa-paper-plane",
-                    "codeWebInCrm": "suscripcion-fundo-rodas"
+                    "codeWebInCrm": "suscripcion-inversiones-dyc"
                 },
                 "copyrightText": "© 2026 Inversiones DyC. Todos los derechos reservados.",
                 "brandText": "Diseñado por corporaciones para corporaciones",
@@ -1025,6 +1025,7 @@
                 "width": "600px",
                 "title": "Solicitar una Cotización",
                 "description": "Para recibir una cotización, complete el siguiente formulario. Uno de nuestros representantes se pondrá en contacto con usted para entregarle la información que solicitó.",
+                "codeWebInCrm": "inversiones-dyc-importacion",
                 "fields": [
                     { "name": "name", "type": "text", "placeholder": "Nombres y Apellidos", "maxLength": 50, "required": true, "formLabel": "Nombre"},
                     { "name": "ruc", "type": "number", "placeholder": "RUC", "maxLength": 11, "exactLength": true, "required": true, "formLabel": "RUC"},
