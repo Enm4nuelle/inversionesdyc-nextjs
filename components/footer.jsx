@@ -47,7 +47,7 @@ export const Footer = (props) => {
         //console.log(formData);
         //console.log([...formData]);
         try {
-            const enviado = await enviarDoble(props.data.sendLetter.codeWebInCrm, formData);
+            const enviado = await enviarAlCrm(props.data.sendLetter.codeWebInCrm, formData);
             if (enviado) {
                 toast(props.data.messageSuccess);
                 setEmail("");
